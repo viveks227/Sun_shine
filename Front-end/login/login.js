@@ -1,4 +1,3 @@
-// Sabhi containers ko pehle hide karo, fir sirf desired container ko show karo
 function hideAllForms() {
     document.getElementById("loginContainer").style.display = "none";
     document.getElementById("registerContainer").style.display = "none";
