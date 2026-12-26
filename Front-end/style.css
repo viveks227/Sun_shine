@@ -1463,7 +1463,7 @@ body {
 /* Tablet */
 @media (max-width: 992px) {
   .contactMain {
-    grid-template-columns: 1fr 1fr; /* Info + Form side-by-side */
+    grid-template-columns: 1fr 1fr; 
   }
 
   .contactImage {
@@ -1545,18 +1545,19 @@ body {
     border-bottom: 1px solid #e5e5e5;
     padding: 12px 8px;
   }
-  /* Last 2 items (bottom row) se bottom border hata dein */
+  
   .featureBox:nth-last-child(-n + 2) {
     border-bottom: none;
   }
 }
-/* Mobile: 1 Column Stack */
+
 @media (max-width: 600px) {
   .contactFeatures {
     grid-template-columns: 1fr;
     gap: 8px;
     padding: 16px;
   }
+
   .featureBox {
     border-right: none;
     border-bottom: 1px solid #e5e5e5;
@@ -1568,5 +1569,88 @@ body {
   }
   .featureBox:last-child {
     border-bottom: none;
+  }
+}
+
+
+/* For footer section */
+
+@media (max-width: 992px) {
+  #mainFooter {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    padding: 45px 25px 35px;
+  }
+
+  .footerDes {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px 25px;
+  }
+
+  .footerForm {
+    min-width: 0;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .footerBottom {
+    padding: 20px 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footerBottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .footerPolicies {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  #mainFooter {
+    grid-template-columns: 3fr;
+    gap: 28px;
+    padding: 40px 20px 30px;
+  }
+
+  .footerDes {
+    padding: 22px 20px;
+  }
+
+  .footerForm {
+    flex-direction: column;
+    background: transparent;
+    gap: 10px;
+  }
+
+  .footerForm input {
+    border-radius: 6px;
+  }
+
+  .footerForm button {
+    padding: 12px 20px;
+    border-radius: 6px;
+  }
+
+  .footerBottom {
+    padding: 18px 20px;
+  }
+
+  .footerColumn ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 10px;
+  }
+
+  .footerColumn li {
+    margin-bottom: 0;
   }
 }
