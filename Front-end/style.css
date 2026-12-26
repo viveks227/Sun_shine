@@ -677,7 +677,7 @@ body {
 #serviceSection {
   width: 100%;
   background: linear-gradient(180deg, #d5dfd4 0%, #cadad0 20%, #bfd4c6 60%, #a8c3b1 85%, #9cb8a5 100%);
-  padding: 85px 0 10px;
+  padding: 85px 70px;
   margin: 0;
   position: relative;
 }
@@ -1457,3 +1457,78 @@ body {
     height: 230px;
   }
 }
+
+/* For conatact-us section */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .contactMain {
+    grid-template-columns: 1fr 1fr; /* Info + Form side-by-side */
+  }
+
+  .contactImage {
+    grid-column: 1 / -1;
+    min-height: 280px;
+    height: 300px;
+  }
+
+  .contactFeatures {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .featureBox:nth-child(2n) {
+    border-right: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .contactMain {
+    grid-template-columns: 1fr;
+  }
+
+  .contactImage {
+    height: 240px;
+    min-height: 240px;
+  }
+
+  .contactInfo,
+  .contactForm {
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  #contactSection {
+    padding: 55px 0 65px;
+  }
+
+  .contactHeading h2 {
+    font-size: 30px;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr; /* Stack Name and Email */
+    gap: 0;
+  }
+
+  .sendButton {
+    width: 100%;
+  }
+
+  .contactFeatures {
+    grid-template-columns: 1fr; /* 1 column on phones */
+    padding: 16px;
+  }
+
+  .featureBox {
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 6px;
+  }
+
+  .featureBox:last-child {
+    border-bottom: none;
+  }
+}
+
