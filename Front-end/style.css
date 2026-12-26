@@ -489,9 +489,9 @@ body {
   font-family: Georgia, serif;
 }
 
-.aboutText p {
+#aboutText p {
   color: #4c4438;
-  font-size: 15px;
+  font-size: clamp(16px, 1.5vh, 25px);
   line-height: 1.75;
   margin-bottom: 15px;
 }
@@ -1364,4 +1364,54 @@ body {
   }
 
   
+}
+
+/* For navbar */
+
+@media (max-width: 992px) {
+  #aboutContent {
+    flex-direction: column;
+    gap: 30px;
+    padding: 30px 25px;
+  }
+
+  #aboutText,
+  #aboutImg {
+    width: 100%;
+  }
+
+  #aboutImg img {
+    height: auto;
+    max-height: 450px;
+  }
+}
+
+/* For about-us section */
+
+@media (max-width: 600px) {
+  #aboutSection {
+    padding: 45px 0 60px;
+  }
+
+  #aboutHeading h2 {
+    font-size: 30px;
+  }
+
+  #aboutText h3 {
+    font-size: 24px;
+  }
+
+  #aboutContent {
+    width: 94%;
+    padding: 22px 16px;
+  }
+
+  .aboutHighlight {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #aboutImg img {
+    max-height: 320px;
+  }
 }
