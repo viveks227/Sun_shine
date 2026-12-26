@@ -571,7 +571,7 @@ body {
   font-size: 42px;
   color: green;
   font-family: 'Times New Roman', Times, serif;
-  margin-bottom: 45px 1px;
+  margin-bottom: 45px;
 }
 
 .flowerRow {
@@ -593,8 +593,8 @@ body {
 }
 
 .flowerText {
-  width: 65%;
-  padding: 40px 100px;
+  width: 60%;
+  padding: clamp(24px, 4vw, 40px) clamp(20px, 5vw, 70px);
 }
 
 .flowerText span {
@@ -614,7 +614,6 @@ body {
 }
 
 .flowerText p {
-  margin-top: 95px;
   text-align: justify;
   font-family: Comic Sans MS,'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   margin: 18px 0 24px;
@@ -625,6 +624,7 @@ body {
 
 .flowerImg {
   width: 40%;
+  display: flex;
   justify-content: center;
   align-items: center;
   padding: 25px;
@@ -1413,5 +1413,47 @@ body {
 
   #aboutImg img {
     max-height: 320px;
+  }
+}
+
+/* For Gallery section */
+
+@media (max-width: 992px) {
+  .flowerRow,
+  .flowerRow.reverse {
+    flex-direction: column-reverse; /* Image on top, Text below for every card */
+    gap: 10px;
+  }
+  .flowerText,
+  .flowerImg {
+    width: 100%;
+  }
+  .flowerImg {
+    padding: 20px 20px 0;
+  }
+  .flowerImg img {
+    height: 300px;
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  #galleryS {
+    padding: 50px 0 60px;
+  }
+  #gallerySection #title {
+    font-size: 32px;
+  }
+  .flowerText {
+    padding: 20px 18px 26px;
+  }
+  .flowerText h2 {
+    font-size: 24px;
+  }
+  .flowerText p {
+    font-size: 15px;
+    text-align: left;
+  }
+  .flowerImg img {
+    height: 230px;
   }
 }
