@@ -388,3 +388,24 @@ body {
     display: none; 
   }
 }
+
+/* For Botanical Gardern Heading */
+
+@media (max-width: 768px) {
+  #heading::before,
+  #heading::after {
+    font-size: 38px;
+    opacity: 0.14;
+    bottom: -12px;
+  }
+}
+@media (max-width: 480px) {
+  #heading {
+    padding: 28px 16px;
+  }
+  #heading::before,
+  #heading::after {
+    font-size: 28px;
+    opacity: 0.1;
+  }
+}
