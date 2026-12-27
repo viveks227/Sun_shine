@@ -95,6 +95,19 @@ body {
   align-items: start;
 }
 
+#flowerPage {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(12, 1fr);
+  gap: 10px;
+  width: 96%;
+  margin: 0 auto;
+  padding: 30px 0;
+  align-items: start;
+}
+
+/* Flower section Sidebar */
+
 #sideBar {
   background: rgba(255, 255, 255, 0.95);
   border: 1px solid #e5e2d4;
@@ -103,6 +116,8 @@ body {
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
   position: sticky;
   top: 20px;
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 12;
 }
 
 #sideBar h3 {
@@ -249,10 +264,12 @@ body {
 }
 
 #categoryBtn {
+  gap: 10px;
+  margin-bottom: 10px;
+  grid-column: 3 / span 10;
+  grid-row: 1 / span 1;
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 25px;
 }
 
 .category {
@@ -280,8 +297,10 @@ body {
 }
 
 .flowerGrid {
+  grid-column: 3 / span 10;
+  grid-row: 2 / span 11;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(12, auto);
   gap: 14px;
 }
 
@@ -295,6 +314,7 @@ body {
   box-shadow: 0 5px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   transition: transform 0.4 ease, box-shadow 0.4s ease;
+  grid-column: span 2;
 }
 
 .flowerCard:hover {
