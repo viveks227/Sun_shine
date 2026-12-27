@@ -7,14 +7,56 @@ body {
 /* Top Bar */
 
 #topBar {
+  width: 100%;
   height: 35px;
-  background-color: #123d0d;
+  background: linear-gradient(90deg, #0d2e09 0%, #174912 50%, #0d2e09 100%);
+  border-bottom: 1px solid rgba(245, 197, 66, 0.25);
   color: white;
   display: flex;
   align-items: center;
+  overflow: hidden;
   justify-content: space-between;
   padding: 0 5%;
   font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+.topTrack {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  white-space: nowrap;
+  animation: marqueeScroll 18s linear infinite;
+}
+.topDot {
+  color: #f5c542;
+  font-size: 11px;
+}
+.topLink {
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.topLink:hover {
+  color: #f5c542;
+}
+#topBar:hover .topTrack {
+  animation-play-state: paused;
+}
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(100vw);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+@media (max-width: 768px) {
+  #topBar {
+    height: 30px;
+    font-size: 11.5px;
+    padding: 0;
+  }
 }
 
 /* Product Page */
