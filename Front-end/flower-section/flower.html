@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sun_Shine | Flower</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="flower.css"/>
     
@@ -24,10 +25,10 @@
         </div>
     </div>
 
-    <header class="navbar" id="mainNavbar">
-        <div class="navContainer">
+    <nav class="navbar" id="mainNavbar">
+        <div class="navContainer" class="container-fluid">
 
-            <a href="../index.html" class="navLogo" title="Sun_shine">
+            <a href="#homePage" class="navLogo" title="Sun_shine">
                 <div id="logoBadge">
                     <img src="../image/sun_shineLogo.png" alt="Sun_shine Logo"/>
                 </div>
@@ -74,8 +75,50 @@
                     </a>
                 </div>
             </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            
+            <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"        aria-labelledby="offcanvasDarkNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body bg-dark">
+                    <ul class="navbar-nav pe-3">
+                        <li class="nav-item">
+                            <div id="search">
+                                <input type="text" name="search" id="search" placeholder="Search..."> 
+                                <i class="fa fa-search" title="Search" for="search"></i>
+                            </div>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="notification" id="wishlist" title="Wishlist" href="#wishlist">
+                                <i class="fa fa-heart"></i>
+                                <span class="badge">3</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="notification" title="View Cart">
+                                <i class="fa fa-shopping-cart"></i>
+                                <span class="badge">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a id="login" href="../login/login.html" title="Login">
+                                <i class="fa fa-user"></i> 
+                                <span>Login</span>
+                            </a>
+                        </li>
+                    </ul>    
+                </div>
+            </div>
         </div>
-    </header>
+    </nav>
 
     <section id="heading">
         <div id="content">
@@ -625,5 +668,7 @@
                 </div>
             </div>
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
