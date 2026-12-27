@@ -23,6 +23,7 @@ html, body {
   padding: 0;
   width: 100%;
   min-height: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -68,12 +69,10 @@ body {
   max-width: 1450px;
   width: 100%;
   margin: 0 auto;
-  /* padding: 0 20px; */
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  /* gap: 16px; */
   box-sizing: border-box;
   padding: 0 clamp(8px, 1.5vw, 20px);
   gap: clamp(6px, 1.2vw, 16px);
@@ -84,15 +83,10 @@ body {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  /* flex-shrink: 0; */
   line-height: 1;
 }
 
 #logoBadge {
-  /* width: 58px; */
-  /* height: 58px; */
-  /* min-width: 58px; */
-  /* min-height: 58px; */
   width: clamp(36px, 4vw, 58px);
   height: clamp(36px, 4vw, 58px);
   border-radius: 50%;
@@ -129,7 +123,6 @@ body {
 
 #logoTitle {
   font-family: Georgia, 'Times New Roman', serif;
-  /* font-size: 21px; */
   font-weight: 700;
   color: #f7d070;
   letter-spacing: clamp(0.1px, 0.2vw, 2px);
@@ -140,7 +133,6 @@ body {
 
 #subTitle {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  /* font-size: 10px; */
   font-size: clamp(9px, 1.2vw, 12px);
   font-weight: 600;
   letter-spacing: 1.2px;
@@ -153,7 +145,6 @@ body {
 .links {
   display: flex;
   align-items: center;
-  /* gap: 4px; */
   flex-shrink: 1;
   line-height: 1;
   margin: 0;
@@ -173,12 +164,10 @@ body {
   justify-content: center;
   color: #ede5d8;
   text-decoration: none;
-  /* font-size: 15px; */
   font-size: clamp(9px, 1.05vw, 15px);
   padding: clamp(4px, 0.6vw, 9px) clamp(6px, 0.9vw, 15px);
   font-weight: 500;
   line-height: 1;
-  /* padding: 9px 15px; */
   border-radius: 20px;
   transition: all 0.25s ease;
   white-space: nowrap;
@@ -205,8 +194,6 @@ body {
 .navActions {
   display: flex;
   align-items: center;
-  /* gap: 12px; */
-  /* flex-shrink: 0; */
   gap: clamp(5px, 0.8vw, 12px);
   line-height: 1;
 }
@@ -222,7 +209,6 @@ body {
 #search {
   display: flex;
   align-items: center;
-  /* padding: 6px 12px; */
   padding: clamp(4px, 0.5vw, 6px) clamp(6px, 0.8vw, 12px);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -242,9 +228,7 @@ body {
   border: none;
   outline: none;
   color: white;
-  /* font-size: 13.5px; */
   line-height: 1;
-  /* width: 120px; */
   width: clamp(45px, 7vw, 120px);
   font-size: clamp(11px, 1vw, 13.5px);
   transition: width 0.3s ease;
@@ -253,7 +237,6 @@ body {
 }
 
 #search input:focus {
-  /* width: 160px; */
   width: clamp(65px, 9vw, 160px);
 }
 
@@ -280,14 +263,9 @@ body {
   background: rgba(255, 255, 255, 0.1);
   color: white;
   text-decoration: none;
-  /* width: 36px; */
-  /* height: 36px; */
-  /* min-width: 36px; */
-  /* min-height: 36px; */
-  /* flex-shrink: 0; */
   width: clamp(28px, 2.5vw, 36px);
   height: clamp(28px, 2.5vw, 36px);
-  min-width: 28px;   /* lowered from 36px */
+  min-width: 28px;  
   min-height: 28px;
   font-size: clamp(11px, 1vw, 14px);
   position: relative;
@@ -297,7 +275,6 @@ body {
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.15);
   transition: all 0.25s ease;
-  /* font-size: 14px; */
   line-height: 1;
   box-sizing: border-box;
 }
@@ -327,9 +304,7 @@ body {
 .navbar a#login {
   background: linear-gradient(135deg, #788514 0%, #636e0c 100%);
   color: #ffffff;
-  /* padding: 8px 18px; */
   border-radius: 20px;
-  /* font-size: 14.5px; */
   font-weight: 600;
   line-height: 1;
   display: inline-flex;
@@ -370,10 +345,15 @@ body {
   padding: 18px;
 }
 
+.offcanvas.offcanvas-end {
+  width: min(300px, 85vw) !important;
+  height: 100vh;
+}
+
 .offcanvas-body {
-  padding: 0 0 18px;
+   padding: 16px 0 0;
   position: relative;
-  display: flex;
+  display: block;
   justify-content: flex-start;
 }
 
@@ -391,10 +371,37 @@ body {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  align-items: start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px 10px;
-  padding-right: 0;
+  gap: 14px 10px;
+  padding-right: 0 !important;
+}
+
+.offcanvas-body .nav-item {
+  margin: 0;
+}
+
+.offcanvas-body .nav-item:first-child {
+  width: 100%;
+}
+
+.offcanvas-body #search {
+  width: 100%;
+}
+
+.offcanvas-body #search input,
+.offcanvas-body #search input:focus {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.offcanvas-body .nav-item.dropdown {
+  flex: 1;
+}
+
+.offcanvas-body a#login {
+  width: 100%;
 }
 
 .nav-item {
