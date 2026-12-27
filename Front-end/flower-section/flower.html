@@ -91,7 +91,18 @@
     </section>
     
     <main id="flowerPage">
-        <aside id="sideBar">
+        <input type="checkbox" id="sidebarToggle">
+
+        <label for="sidebarToggle" class="sidebarMenuBtn" aria-label="Open Categories">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <label for="sidebarToggle" class="sidebarOverlay"></label>
+        <aside id="sideBar">  
+            <label for="sidebarToggle" class="sidebarClose" aria-label="Close Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+            
             <h3> 🌿 Category</h3>
 
             <div class="sideItem allCategory">
