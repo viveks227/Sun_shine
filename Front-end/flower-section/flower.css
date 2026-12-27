@@ -6,8 +6,17 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #f8f7ef;
   color: #173d1c;
+  background: linear-gradient(
+    180deg,
+    #fff8de 0%,     /* Morning Sunshine */
+    #f9eec3 18%,    /* Warm Golden Cream */
+    #f2f2df 38%,    /* Soft Ivory */
+    #dcead3 60%,    /* Fresh Leaf Green */
+    #bcd5b7 80%,    /* Garden Sage */
+    #8eb38d 100%    /* Deep Botanical Green */
+  );
+  min-height: 100vh;
 }
 
 #topBar {
