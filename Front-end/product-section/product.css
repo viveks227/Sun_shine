@@ -559,7 +559,7 @@ body {
   position: absolute;
   top: 8px;
   right: 8px;
-  z-index: 3px;
+  z-index: 3;
   width: 28px;
   height: 28px;
   border: none;

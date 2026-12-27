@@ -392,7 +392,6 @@ body {
   flex-wrap: wrap;
   align-items: start;
   justify-content: space-between;
-  align-items: starts;
   gap: 16px 10px;
   padding-right: 0;
 }
@@ -744,8 +743,8 @@ body {
   padding: 38px 22px;
   text-align: center;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(20, 50, 30, 0.0.8);
-  border: ipx solid rgba(140, 185, 155, 0.35);
+  box-shadow: 0 10px 30px rgba(20, 50, 30, 0.08);
+  border: 1px solid rgba(140, 185, 155, 0.35);
   display: flex;
   flex-direction: column;
   justify-content: space-between;

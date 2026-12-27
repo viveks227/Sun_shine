@@ -366,7 +366,7 @@ body {
   border: 3px solid #eee7d1;
   box-shadow: 0 5px rgba(0, 0, 0, 0.12);
   cursor: pointer;
-  transition: transform 0.4 ease, box-shadow 0.4s ease, border-color 0.35s ease;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.35s ease;
   grid-column: span 2;
   height: 300px;
   transform-style: preserve-3d;
