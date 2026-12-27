@@ -90,8 +90,8 @@
                     <ul class="navbar-nav pe-3">
                         <li class="nav-item">
                             <div id="search">
-                                <input type="text" name="search" id="search" placeholder="Search..."> 
-                                <i class="fa fa-search" title="Search" for="search"></i>
+                                <input type="text" name="search" placeholder="Search..."> 
+                                <i class="fa fa-search" title="Search"></i>
                             </div>
                         </li>
 
@@ -120,7 +120,20 @@
     </nav>
 
     <main id="productPage">
+         <input type="checkbox" id="sidebarToggle">
+
+         <label for="sidebarToggle" class="sidebarMenuBtn" aria-label="Open Collections">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <label for="sidebarToggle" class="sidebarOverlay"></label>
+
         <aside id="sideBar">
+
+            <label for="sidebarToggle" class="sidebarClose" aria-label="Close Collections">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
             <h3>Shop by Collection</h3>
 
             <div class="category allCategory">
