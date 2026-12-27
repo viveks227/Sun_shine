@@ -311,10 +311,10 @@ body {
   display: grid;
   grid-template-columns: repeat(12, auto);
   gap: 14px;
+  perspective: 1200px;
 }
 
-.flowerCard {
-  height: 300px;
+.flowerCard { 
   position: relative;
   overflow: hidden;
   border-radius: 17px;
@@ -324,11 +324,46 @@ body {
   cursor: pointer;
   transition: transform 0.4 ease, box-shadow 0.4s ease;
   grid-column: span 2;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 0.35s ease;
+}
+
+.flowerCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .flowerCard:hover {
   transform: translateY(-7px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.18);
+  border-color: #e8b72d;
+  animation: cardFloat3D 1.8s ease-in-out forwards;
+}
+
+.flowerCard:hover::after {
+  animation: shineSweep 0.85s ease forwards;
+}
+
+.flowerCard:hover .imageOverlay {
+  z-index: 3;
+  animation: overlayPop3D 0.4s ease forwards;
+}
+
+.flowerCard:hover .zoomBtn {
+  z-index: 4;
+  opacity: 1;
+  transform: translateZ(40px) scale(1);
 }
 
 .flowerCard img {
@@ -395,6 +430,18 @@ body {
   transform: scale(1.1);
 }
 
+/* Animtion for flower card */
+
+@keyframes slide-up {
+  from {
+    transform: tr;
+  }
+
+  to {
+
+  }
+}
+
 
 /* Responsive Degine for small Screen */
 
@@ -438,3 +485,53 @@ body {
     opacity: 0.1;
   }
 }
+
+
+/* 1. 3D Card Tilt + Float Keyframe */
+@keyframes cardFloat3D {
+  0% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg) scale(1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  }
+  30% {
+    transform: translateY(-10px) rotateX(7deg) rotateY(-6deg) scale(1.03);
+    box-shadow:
+      12px 24px 36px rgba(23, 61, 28, 0.28),
+      0 0 18px rgba(232, 183, 45, 0.28);
+  }
+  65% {
+    transform: translateY(-12px) rotateX(-5deg) rotateY(6deg) scale(1.03);
+    box-shadow:
+      -10px 26px 38px rgba(23, 61, 28, 0.26),
+      0 0 22px rgba(232, 183, 45, 0.32);
+  }
+  100% {
+    transform: translateY(-8px) rotateX(5deg) rotateY(-4deg) scale(1.03);
+    box-shadow:
+      10px 22px 32px rgba(23, 61, 28, 0.25),
+      0 0 16px rgba(232, 183, 45, 0.22);
+  }
+}
+
+/* 2. Glossy Shine Sweep Keyframe */
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* 3. Overlay 3D Pop Keyframe */
+@keyframes overlayPop3D {
+  0% {
+    transform: translateZ(0) translateY(10px);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateZ(28px) translateY(0);
+    opacity: 1;
+  }
+}
+
