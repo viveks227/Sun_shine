@@ -1376,7 +1376,9 @@ body {
   }
 
   .navbar-toggler {
-    display: contents;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
   }
 
   .navActions {
