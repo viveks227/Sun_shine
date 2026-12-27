@@ -6,27 +6,28 @@
     <title>Sun_Shine | Products </title>
     <link rel="stylesheet" href="product.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../style.css">
     <link rel="icon" type="image/png" href="../image/sun_shineLogo.png">
     <script src="../script.js"></script>
 </head>
 <body>
     <div id="topBar">
-        <div>
-            🌻 Welcome to Sun_shine - Spread Positivity
-        </div>
-
-        <div id="topRight">
-            🚚 Free Shipping on orders above ₹999 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            🌐 Track Order
-            &nbsp;&nbsp;&nbsp;
-            ❔ Help
+        <div class="topTrack">
+            <span>🌻 Welcome to Sun_shine — Spread Positivity</span>
+            <span class="topDot">•</span>
+            <span>🚚 Free Shipping on orders above ₹999</span>
+            <span class="topDot">•</span>
+            <span class="topLink">🌐 Track Order</span>
+            <span class="topDot">•</span>
+            <span class="topLink">❔ Help</span>
         </div>
     </div>
 
-    <header class="navbar" id="mainNavbar">
-        <div class="navContainer">
+    <nav class="navbar" id="mainNavbar">
+        <div class="navContainer" class="container-fluid">
 
-            <a href="../index.html" class="navLogo" title="Sun_shine">
+            <a href="#homePage" class="navLogo" title="Sun_shine">
                 <div id="logoBadge">
                     <img src="../image/sun_shineLogo.png" alt="Sun_shine Logo"/>
                 </div>
@@ -73,11 +74,66 @@
                     </a>
                 </div>
             </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            
+            <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar"        aria-labelledby="offcanvasDarkNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+
+                <div class="offcanvas-body bg-dark">
+                    <ul class="navbar-nav pe-3">
+                        <li class="nav-item">
+                            <div id="search">
+                                <input type="text" name="search" placeholder="Search..."> 
+                                <i class="fa fa-search" title="Search"></i>
+                            </div>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="notification" id="wishlist" title="Wishlist" href="#wishlist">
+                                <i class="fa fa-heart"></i>
+                                <span class="badge">3</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="notification" title="View Cart">
+                                <i class="fa fa-shopping-cart"></i>
+                                <span class="badge">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a id="login" href="../login/login.html" title="Login">
+                                <i class="fa fa-user"></i> 
+                                <span>Login</span>
+                            </a>
+                        </li>
+                    </ul>    
+                </div>
+            </div>
         </div>
-    </header>
+    </nav>
 
     <main id="productPage">
+         <input type="checkbox" id="sidebarToggle">
+
+         <label for="sidebarToggle" class="sidebarMenuBtn" aria-label="Open Collections">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <label for="sidebarToggle" class="sidebarOverlay"></label>
+
         <aside id="sideBar">
+
+            <label for="sidebarToggle" class="sidebarClose" aria-label="Close Collections">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
             <h3>Shop by Collection</h3>
 
             <div class="category allCategory">
@@ -226,36 +282,27 @@
 
      <!-- ==== Product TOP ==== -->
 
-            <div id="productTop">
-                <p>
-                    Showing 1–12 of 36 products
-                </p>
+            <div id="filterBar">
+                <!-- LEFT: Swipeable Category Pills -->
+                <div id="categoryBtn">
+                    <button class="selected">🌻 All Products</button>
+                    <button>🌹 Bouquets</button>
+                    <button>🌿 Plants</button>
+                    <button>🌼 Combos</button>
+                    <button>🌷 Flower Baskets</button>
+                    <button>🎂 Cakes & Flowers</button>
+                </div>
 
-                <select>
+                <!-- RIGHT: Count + Sort -->
+                <div id="productTop">
+                    <p>Showing 1–12 of 36 products</p>
+                    <select>
                     <option>Sort by: Popularity</option>
                     <option>Price: Low to High</option>
                     <option>Price: High to Low</option>
                     <option>Newest</option>
-                </select>
-            </div>
-
-
-    <!-- ==== Category Button ==== -->
-
-            <div id="categoryBtn">
-                <button class="selected">
-                    🌻 All Products
-                </button>
-
-                <button>🌹 Bouquets</button>
-
-                <button>🌿 Plants</button>
-
-                <button>🌼 Combos</button>
-
-                <button>🌷 Flower Baskets</button>
-
-                <button>🎂 Cakes & Flowers</button>
+                    </select>
+                </div>
             </div>
 
     <!-- ==== Product ==== -->
@@ -315,7 +362,7 @@
 
                 <div class="productInfo">
 
-                    <h3>Deset Rose Plant</h3>
+                    <h3>Desert Rose Plant</h3>
 
                     <div class="rating">
                         ★★★★★
@@ -928,5 +975,7 @@
         
         </section>
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -74,9 +74,11 @@ document.addEventListener("click", function (event) {
     
     alert("Product: " + productName + "\nQuantity: " + qty + "\nAdded to cart successfully!");
     var cartIcon = document.querySelector(".fa-shopping-cart");
-    var badge = cartIcon && cartIcon.parentElement ? cartIcon.parentElement.querySelector(".badge") : document.querySelector("a[title='View Cart'] .badge");
-    if (badge) {
-        var count = parseInt(badge.innerText) || 0;
-        badge.innerText = count + qty;
+        var badges = document.querySelectorAll("a[title='View Cart'] .badge");
+    if (badges.length > 0) {
+        var count = parseInt(badges[0].innerText) || 0;
+        badges.forEach(function (badge) {
+            badge.innerText = count + qty;
+        });
     }
 });

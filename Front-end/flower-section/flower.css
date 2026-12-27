@@ -1,24 +1,54 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #f8f7ef;
   color: #173d1c;
+  background: linear-gradient(
+    180deg,
+    #fff8de 0%,     /* Morning Sunshine */
+    #f9eec3 18%,    /* Warm Golden Cream */
+    #f2f2df 38%,    /* Soft Ivory */
+    #dcead3 60%,    /* Fresh Leaf Green */
+    #bcd5b7 80%,    /* Garden Sage */
+    #8eb38d 100%    /* Deep Botanical Green */
+  );
+  min-height: 100vh;
 }
 
 #topBar {
+  width: 100%;
   height: 35px;
-  background-color: #123d0d;
+  background: linear-gradient(90deg, #0d2e09 0%, #174912 50%, #0d2e09 100%);
+  border-bottom: 1px solid rgba(245, 197, 66, 0.25);
   color: white;
   display: flex;
   align-items: center;
+  overflow: hidden;
   justify-content: space-between;
   padding: 0 5%;
-  font-size: 15px;
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+}
+
+.topTrack {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  white-space: nowrap;
+}
+.topDot {
+  color: #f5c542;
+  font-size: 11px;
+}
+.topLink {
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.topLink:hover {
+  color: #f5c542;
+}
+/* Hover par pause */
+#topBar:hover .topTrack {
+  animation-play-state: paused;
 }
 
 #heading {
@@ -85,289 +115,48 @@ body {
 }
 
 #flowerPage {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 16px;
   width: 96%;
   max-width: 1500px;
   margin: 0 auto;
   padding: 30px 0;
-  display: grid;
-  grid-template-columns: 235px 1fr;
-  gap: 30px;
   align-items: start;
 }
 
-.navbar {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  z-index: 9999;
-  background: rgba(24, 18, 12, 0.95);
-  border-bottom: 1px solid rgba(232, 169, 0, 0.22);
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
-  margin: 0;
-  padding: 0;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
+/* Hamburger menu bar for sidebar */
 
-.navContainer {
-  max-width: 1450px;
-  height: 70px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  box-sizing: border-box;
-}
-
-.navLogo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  flex-shrink: 0;
-  line-height: 1;
-}
-
-#logoBadge {
-  width: 58px;
-  height: 58px;
-  min-width: 58px;
-  min-height: 58px;
-  border-radius: 50%;
-  padding: 2px;
-  background: #ffffff;
-  border: 2px solid #e8a900;
-  box-shadow: 0 2px 12px rgba(232, 169, 0, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
-}
-
-
-#logoBadge img {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  border-radius: 50%;
-  object-fit: contain;
-  display: block;
-  border: none;
-  box-shadow: none;
-}
-
-.logoBrandText {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  line-height: 1;
-}
-
-#logoTitle {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 21px;
-  font-weight: 700;
-  color: #f7d070;
-  letter-spacing: 0.8px;
-  line-height: 1;
-  margin: 0;
-  padding: 0;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-}
-
-#subTitle {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: #dfcaa4;
-  opacity: 0.9;
-  line-height: 1;
-}
-
-.links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 1;
-  line-height: 1;
-  margin: 0;
-  padding: 0;
-}
-
-.links a {
+.sidebarMenuBtn {
+  grid-column: 1 / span 1; /* ya 1 / span 2 agar tight lage */
+  grid-row: 1;
+  align-self: center;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ede5d8;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
-  padding: 9px 15px;
-  border-radius: 20px;
-  transition: all 0.25s ease;
-  white-space: nowrap;
-  margin: 0;
-}
-
-.links a:hover {
-  color: #f5c542;
-  background: rgba(232, 169, 0, 0.12);
-}
-
-.links a.active {
-  background: linear-gradient(135deg, #e8a900 0%, #b87400 100%);
-  color: #ffffff !important;
-  font-weight: 600;
-  box-shadow: 0 3px 10px rgba(232, 169, 0, 0.35);
-}
-
-.links a.active:hover {
-  background: linear-gradient(135deg, #f5c542 0%, #d48b04 100%);
-  color: #ffffff !important;
-}
-
-.navActions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-  line-height: 1;
-}
-
-.searchButton {
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  line-height: 1;
-}
-
-#search {
-  display: flex;
-  align-items: center;
-  padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 20px;
-  line-height: 1;
-  transition: all 0.3s ease;
-}
-
-#search:focus-within {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: #f5c542;
-  box-shadow: 0 0 10px rgba(245, 197, 66, 0.3);
-}
-
-#search input {
-  background: transparent;
-  border: none;
-  outline: none;
-  color: white;
-  font-size: 13.5px;
-  line-height: 1;
-  width: 120px;
-  transition: width 0.3s ease;
-  padding: 0;
-  margin: 0 ;
-}
-
-#search input:focus {
-  width: 160px;
-}
-
-#search input::placeholder {
-  color: #d1c7ba;
-}
-
-#search i {
-  color: #f5c542;
-  font-size: 14px;
-  cursor: pointer;
-  margin-left: 6px;
-  line-height: 1;
-}
-
-.navbar .buttons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  line-height: 1;
-}
-
-.notification {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  text-decoration: none;
   width: 36px;
   height: 36px;
-  min-width: 36px;
-  min-height: 36px;
-  flex-shrink: 0;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: all 0.25s ease;
-  font-size: 14px;
-  line-height: 1;
-  box-sizing: border-box;
-}
-
-.notification:hover {
-  background: #e8a900;
-  color: #241c12;
-  border-color: #e8a900;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(232, 169, 0, 0.35);
-}
-
-.notification .badge {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  padding: 2px 6px;
-  border-radius: 10px;
-  background: #d9534f;
-  color: white;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-.navbar a#login {
-  background: linear-gradient(135deg, #788514 0%, #636e0c 100%);
+  padding: 0;
+  border-radius: 50%; /* rounded square chahiye to 10px kar dein */
+  background: #173d1c;
   color: #ffffff;
-  padding: 8px 18px;
-  border-radius: 20px;
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  text-decoration: none;
-  transition: all 0.25s ease;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 3px 10px rgba(23, 61, 28, 0.25);
 }
 
-.navbar a#login:hover {
-  background: linear-gradient(135deg, #e8a900 0%, #d48b04 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(232, 169, 0, 0.4);
+#sidebarToggle,
+.sidebarMenuBtn,
+.sidebarOverlay,
+.sidebarClose {
+  display: none;
 }
+
+/* Flower section Sidebar */
 
 #sideBar {
   background: rgba(255, 255, 255, 0.95);
@@ -377,6 +166,8 @@ body {
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
   position: sticky;
   top: 20px;
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 12;
 }
 
 #sideBar h3 {
@@ -523,10 +314,15 @@ body {
 }
 
 #categoryBtn {
+  gap: 10px;
+  margin-bottom: 10px;
+  grid-column: 3 / -1;
+  grid-row: 1;
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 25px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
 }
 
 .category {
@@ -554,13 +350,15 @@ body {
 }
 
 .flowerGrid {
+  grid-column: 3 / -1;
+  grid-row: 2;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(12, 1fr);
   gap: 14px;
+  perspective: 1200px;
 }
 
-.flowerCard {
-  height: 300px;
+.flowerCard { 
   position: relative;
   overflow: hidden;
   border-radius: 17px;
@@ -568,12 +366,49 @@ body {
   border: 3px solid #eee7d1;
   box-shadow: 0 5px rgba(0, 0, 0, 0.12);
   cursor: pointer;
-  transition: transform 0.4 ease, box-shadow 0.4s ease;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.35s ease;
+  grid-column: span 2;
+  height: 300px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 0.35s ease;
+}
+
+.flowerCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .flowerCard:hover {
   transform: translateY(-7px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.18);
+  border-color: #e8b72d;
+  animation: cardFloat3D 1.8s ease-in-out forwards;
+}
+
+.flowerCard:hover::after {
+  animation: shineSweep 0.85s ease forwards;
+}
+
+.flowerCard:hover .imageOverlay {
+  z-index: 3;
+  animation: overlayPop3D 0.4s ease forwards;
+}
+
+.flowerCard:hover .zoomBtn {
+  z-index: 4;
+  opacity: 1;
+  transform: translateZ(40px) scale(1);
 }
 
 .flowerCard img {
@@ -638,4 +473,268 @@ body {
   background: white;
   color: #173d1c;
   transform: scale(1.1);
+}
+
+/* Animtion for Top bar */
+
+.topTrack {
+  animation: marqueeScroll 18s linear infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(100vw);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+
+
+/* Responsive Degine for small Screen */
+
+/* For top bar */
+
+@media (max-width: 768px) {
+  #topBar {
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  #topRight {
+    justify-content: center;
+    gap: 10px;
+  }
+}
+@media (max-width: 480px) {
+  #topLeft {
+    display: none; 
+  }
+}
+
+/* For Botanical Gardern Heading */
+
+@media (max-width: 768px) {
+  #heading::before,
+  #heading::after {
+    font-size: 38px;
+    opacity: 0.14;
+    bottom: -12px;
+  }
+}
+@media (max-width: 480px) {
+  #heading {
+    padding: 28px 16px;
+  }
+  #heading::before,
+  #heading::after {
+    font-size: 28px;
+    opacity: 0.1;
+  }
+}
+
+
+/* 1. 3D Card Tilt + Float Keyframe */
+/* @keyframes cardFloat3D {
+  0% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg) scale(1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  }
+  30% {
+    transform: translateY(-10px) rotateX(7deg) rotateY(-6deg) scale(1.03);
+    box-shadow:
+      12px 24px 36px rgba(23, 61, 28, 0.28),
+      0 0 18px rgba(232, 183, 45, 0.28);
+  }
+  65% {
+    transform: translateY(-12px) rotateX(-5deg) rotateY(6deg) scale(1.03);
+    box-shadow:
+      -10px 26px 38px rgba(23, 61, 28, 0.26),
+      0 0 22px rgba(232, 183, 45, 0.32);
+  }
+  100% {
+    transform: translateY(-8px) rotateX(5deg) rotateY(-4deg) scale(1.03);
+    box-shadow:
+      10px 22px 32px rgba(23, 61, 28, 0.25),
+      0 0 16px rgba(232, 183, 45, 0.22);
+  }
+} */
+
+/* 2. Glossy Shine Sweep Keyframe */
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* 3. Overlay 3D Pop Keyframe */
+@keyframes overlayPop3D {
+  0% {
+    transform: translateZ(0) translateY(10px);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateZ(28px) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* For sidebar */
+
+@media (max-width: 1200px) {
+  #sideBar {
+    grid-column: 1 / span 3;
+  }
+  #categoryBtn,
+  .flowerGrid {
+    grid-column: 4 / -1;
+  }
+  .flowerCard {
+    grid-column: span 3; /* 4 cards per row */
+  }
+}
+/* ===== Tablet & Mobile (≤ 900px) ===== */
+@media (max-width: 900px) {
+  #flowerPage {
+    position: relative;
+    overflow: hidden;
+    padding: 14px 0 30px;
+    gap: 12px 8px;
+    grid-template-rows: auto auto;
+  }
+  /* Row 1 Left: Hamburger Button */
+  .sidebarMenuBtn {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #173d1c;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 3px 10px rgba(23, 61, 28, 0.25);
+  }
+  .sidebarMenuBtn:hover {
+    background: #245827;
+  }
+  /* Row 1 Right: Compact Scrollable Category Pills */
+  #categoryBtn {
+    grid-column: 3 / -1;
+    grid-row: 1;
+    align-self: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+  #categoryBtn::-webkit-scrollbar {
+    display: none;
+  }
+  .category {
+    padding: 6px 11px;
+    font-size: 12px;
+    height: 32px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+  /* Row 2: Flower Grid */
+  .flowerGrid {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 10px;
+  }
+  .flowerCard {
+    grid-column: span 6; /* 2 cards per row */
+  }
+  /* Sidebar: Sirf #flowerPage ke andar, LINEAR left slide, width unchanged */
+  #sideBar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(275px, 82vw);
+    height: auto;
+    max-height: 100%;
+    border-radius: 0 20px 20px 0;
+    overflow-y: auto;
+    z-index: 20;
+    transform: translateX(-105%);
+    transition: transform 0.35s linear;
+  }
+  /* Close (×) button inside sidebar */
+  .sidebarClose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f1efd9;
+    color: #173d1c;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  /* Overlay: Sirf #flowerPage ke andar, hidden by default */
+  .sidebarOverlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 15;
+  }
+  /* Open State (Zero JS) */
+  #sidebarToggle:checked ~ #sideBar {
+    transform: translateX(0);
+  }
+  #sidebarToggle:checked ~ .sidebarOverlay {
+    display: block;
+  }
+}
+/* ===== Small Phone (≤ 520px) ===== */
+@media (max-width: 520px) {
+  .sidebarMenuBtn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .sidebarMenuBtn span {
+    display: none; /* Sirf clean centered ☰ icon dikhega */
+  }
+  .sidebarMenuBtn i {
+    font-size: 16px;
+  }
+  .flowerCard {
+    grid-column: span 12; /* 1 card per row */
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .flowerCard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
 }
