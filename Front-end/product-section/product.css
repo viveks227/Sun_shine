@@ -715,7 +715,8 @@ body {
 @media (max-width: 768px) {
   #saleBanner {
     position: relative;
-    height: 250px;
+    height: auto;
+    min-height: 230px;
     border-radius: 18px;
     overflow: hidden;
     display: flex;
@@ -764,6 +765,9 @@ body {
     max-width: 62%;
     padding: 18px 14px;
     text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   #saleText small {
@@ -790,7 +794,7 @@ body {
     color: #e4eadf;
     font-size: 12.5px;
     line-height: 1.4;
-    max-width: 78%;
+    max-width: 100%;
     margin: 0;
   }
 
@@ -826,16 +830,30 @@ body {
     color: #102a12;
     font-weight: 700;
     font-size: 12.5px;
-    padding: 9px 20px;
+    padding: 9px 18px;
     border-radius: 999px;
-    margin-top: 4px;
+    margin-top: 6px;
     box-shadow: 0 4px 14px rgba(245, 197, 66, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
   #shopBtn:hover {
-    background-color: #12600d;
+    background: linear-gradient(135deg, #2b8a24 0%, #124d0d 100%);
+    color: #ffffff;
   }
   .nextBtn {
+    position: absolute;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-size: 15px;
     z-index: 3;
     top: 50%;
     transform: translateY(-50%);
