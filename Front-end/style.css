@@ -591,8 +591,15 @@ body {
 
 #galleryS {
   width: 100%;
-  background: linear-gradient(180deg, #f1ebdc 0%, #e3ece1 15%, #d8e6d5 45%, #cfdfcc 75%, #d5dfd4 100%);
-  padding: 88px 0 95px;
+  background: linear-gradient(
+    180deg,
+    #f1ebdc 0%,
+    #e3ece1 15%,
+    #d8e6d5 45%,
+    #cfdfcc 75%,
+    #d5dfd4 100%
+  );
+  padding: 80px 0 90px;
   margin: 0;
   position: relative;
 }
@@ -603,12 +610,23 @@ body {
   margin: 0px auto;
 }
 
-#gallerySection #title {
+#galleryS > #title {
   text-align: center;
-  font-size: 42px;
-  color: green;
-  font-family: 'Times New Roman', Times, serif;
-  margin-bottom: 45px;
+  font-size: clamp(30px, 4vw, 44px);
+  color: #1f501e;
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0 auto 40px;
+  padding: 0 16px;
+}
+
+#galleryS > #title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #e8a900, transparent);
 }
 
 .flowerRow {
@@ -618,15 +636,20 @@ body {
   margin: 35px 0;
   background-color: white;
   border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 12px 35px rgba(26, 67, 37, 0.09);
-  border: 1px solid rgba(140, 180, 145, 0.35);
-  transition: transform 0.4s ease, box-shadow 0.4s ease; 
+  position: relative;
+  border: 1.5px solid rgba(140, 180, 145, 0.35);
+  box-shadow: 0 12px 32px rgba(26, 67, 37, 0.09);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
 }
 
 .flowerRow:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 45px rgba(26, 67, 37, 0.16);
+  transform: translateY(-8px);
+  border-color: rgba(232, 169, 0, 0.7);
+  box-shadow:
+    0 22px 44px rgba(26, 67, 37, 0.18),
+    0 0 0 4px rgba(232, 169, 0, 0.12);
 }
 
 .flowerText {
@@ -636,7 +659,7 @@ body {
 
 .flowerText span {
   color: #e8a900;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: bold;
 }
 
@@ -644,19 +667,36 @@ body {
   text-align: center;
   text-transform: uppercase;
   display: inline-block;
-  margin-left: 12px;
+  position: relative;
+  margin: 0 0 0 10px;
   font-size: 30px;
   color: green;
   font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
+.flowerText h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e8a900, #27a127);
+  transition: width 0.4s ease;
+}
+
+.flowerRow:hover .flowerText h2::after {
+  width: 100%;
+}
+
 .flowerText p {
-  text-align: justify;
-  font-family: Comic Sans MS,'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   margin: 18px 0 24px;
   line-height: 1.75;
-  font-size: 18px;
-  color: #333;
+  font-size: 16.5px;
+  color: #3f3c35;
+  text-align: left;
 }
 
 .flowerImg {
@@ -665,6 +705,27 @@ body {
   justify-content: center;
   align-items: center;
   padding: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.flowerImg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 248, 210, 0.42) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.flowerRow:hover .flowerImg::after {
+  transform: translateX(130%);
 }
 
 .flowerImg img {
@@ -676,31 +737,32 @@ body {
   border: 2px solid rgba(40, 90, 50, 0.15);
   border-radius: 18px;
   box-shadow: 0 0 25px rgba(26, 67, 37, 0.3); 
-  transition: 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
 }
 
-.flowerImg img:hover {
-  transform: scale(1.09);
+.flowerRow:hover .flowerImg img {
+  transform: scale(1.07);
+  filter: brightness(1.06) saturate(1.12);
 }
 
 .flowerText button {
   background: linear-gradient(135deg, rgb(38, 161, 38) 0%, rgb(39, 157, 39) 100%);
   color: white;
   border: none;
-  border-radius: 9px;
+  border-radius: 999px;
   cursor: pointer;
-  margin: 20px 0 0 0px;
+  margin: 0;
   font-size: 15px;
+  font-weight: 600;
   padding: 13px 28px;
   box-shadow: 0 4px 15px rgba(28, 82, 43, 0.25);
   transition: all 0.3s ease;
 }
 
-.flowerText button:hover {
-  background: linear-gradient(135deg, #e59a16 0%, #d48b04 100%);
-  color: #ffffff;
+.flowerRow:hover .flowerText button {
+  background: linear-gradient(135deg, #e59a16 0%, #c97f02 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212, 139, 4, 0.35);
+  box-shadow: 0 8px 20px rgba(212, 139, 4, 0.35);
 }
 
 .flowerRow.reverse {
@@ -1546,45 +1608,188 @@ body {
   .flowerRow,
   .flowerRow.reverse {
     flex-direction: column-reverse; /* Image on top, Text below for every card */
-    gap: 10px;
+    gap: 20px;
   }
-  .flowerText,
+
+  .flowerText {
+    width: 55%;
+    padding: 24px;
+  }
+
   .flowerImg {
-    width: 100%;
+    width: 45%;
+    padding: 18px;
   }
-  .flowerImg {
-    padding: 20px 20px 0;
-  }
+
   .flowerImg img {
-    height: 300px;
+    height: 290px;
     max-width: 100%;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   #galleryS {
-    padding: 50px 0 60px;
+    padding: 46px 0 56px;
   }
-  #gallerySection #title {
-    font-size: 32px;
+
+  #galleryS > #title {
+    margin-bottom: 24px;
   }
+
+  #gallerySection {
+    width: 100%;
+    padding: 0 16px 8px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    scrollbar-width: none;
+  }
+
+  #gallerySection::-webkit-scrollbar {
+    display: none;
+  }
+
+  .flowerRow,
+  .flowerRow.reverse {
+    flex: 0 0 82%;
+    height: 380px;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    border: none;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    scroll-snap-align: center;
+    background: #173d1c;
+    box-shadow: 0 12px 28px rgba(13, 34, 18, 0.22);
+  }
+
+  .flowerRow:hover {
+    transform: none;
+    box-shadow: 0 12px 28px rgba(13, 34, 18, 0.22);
+  }
+
+  .flowerImg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    z-index: 0;
+  }
+  
+  .flowerImg::after {
+    display: none;
+  }
+  
   .flowerText {
     padding: 20px 18px 26px;
   }
+
   .flowerText h2 {
     font-size: 24px;
   }
+
   .flowerText p {
     font-size: 15px;
     text-align: left;
   }
+
   .flowerImg img {
-    height: 230px;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .flowerRow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 52%,
+      rgba(10, 28, 15, 0.42) 78%,
+      rgba(10, 28, 15, 0.68) 100%
+    );
+    pointer-events: none;
+  }
+
+  .flowerText {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+  }
+
+  /* Light frosted glass number pill (top-left) */
+  .flowerText span {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .flowerText h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin: 0 0 6px;
+    text-align: left;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  }
+
+  .flowerText h2::after {
+    display: none;
+  }
+
+  .flowerText p {
+    color: #f4f7f1;
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 0 0 14px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .flowerText button {
+    padding: 9px 22px;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f5c542 0%, #d49b16 100%);
+    color: #102a12;
+    box-shadow: 0 4px 14px rgba(245, 197, 66, 0.35);
   }
 }
 
 /* For services section */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   #serviceSection {
     padding: 50px 0 55px;
   }
