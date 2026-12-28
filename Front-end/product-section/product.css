@@ -1039,7 +1039,289 @@ body {
 }
 
 #saleBanner {
-  width: 100%;      /* bilkul edge-to-edge full width */
+  width: 100%;      
   margin: 0;
   border-radius: 0;
+}
+
+/* =========================================================
+   BOOTSTRAP 5 SALE CAROUSEL (DESKTOP + MOBILE)
+   ========================================================= */
+
+#saleCarousel {
+  width: 98%;
+  max-width: 1500px;
+  margin: 14px auto 0;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 26px rgba(18, 61, 13, 0.18);
+}
+
+
+#saleCarousel .saleSlide {
+  height: clamp(320px, 30vw, 430px);
+  background-color: #f5ead0;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#saleCarousel .saleText {
+  width: 48%;
+  padding: 24px 32px;
+  position: relative;
+  z-index: 2;
+}
+
+#saleCarousel .saleText small {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(24, 60, 20, 0.1);
+  color: #183c14;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+#saleCarousel .saleText h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 3vw, 36px);
+  color: #183c14;
+  margin: 12px 0 6px;
+}
+
+#saleCarousel .saleText p {
+  color: #444;
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+#saleCarousel .salePrice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+#saleCarousel .salePrice strong {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  color: #183c14;
+}
+
+#saleCarousel .salePrice del {
+  color: #777;
+  font-size: 15px;
+}
+
+#saleCarousel .salePrice span {
+  background: #f5c542;
+  color: #102a12;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+#saleCarousel .shopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #f5c542 0%, #d49b16 100%);
+  color: #102a12;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+#saleCarousel .shopBtn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #2b8a24 0%, #124d0d 100%);
+  color: #ffffff;
+}
+
+#saleCarousel .saleImg {
+  width: 52%;
+  height: 100%;
+  position: relative;
+}
+
+#saleCarousel .saleImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ===== Perfect Circular Arrows Aligned to Photo Left & Right ===== */
+#saleCarousel .saleArrow {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 197, 66, 0.85);
+  background: rgba(10, 32, 14, 0.72);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+#saleCarousel .saleArrow i {
+  display: block;
+  line-height: 1;
+}
+
+#saleCarousel .carousel-control-prev.saleArrow {
+  left: calc(48% + 14px);
+  right: auto;
+}
+
+#saleCarousel .carousel-control-next.saleArrow {
+  right: 14px;
+  left: auto;
+}
+
+#saleCarousel .saleArrow:hover {
+  background: #f5c542;
+  color: #102a12;
+  border-color: #f5c542;
+}
+
+/* ===== Gold Pill Indicators ===== */
+#saleCarousel .carousel-indicators {
+  margin-bottom: 10px;
+  z-index: 4;
+}
+
+#saleCarousel .carousel-indicators button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #f5c542;
+  border: none;
+  opacity: 0.5;
+  transition: width 0.25s ease, opacity 0.25s ease;
+}
+
+#saleCarousel .carousel-indicators button.active {
+  width: 22px;
+  border-radius: 999px;
+  opacity: 1;
+}
+
+/* ===== Mobile & Tablet (≤ 768px) ===== */
+@media (max-width: 768px) {
+  #saleCarousel .saleSlide {
+    height: auto;
+    min-height: 235px;
+    background-color: #0a200e;
+  }
+
+  #saleCarousel .saleImg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 52%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  #saleCarousel .saleSlide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      rgba(10, 32, 14, 1) 0%,
+      rgba(10, 32, 14, 1) 48%,
+      rgba(10, 32, 14, 0.35) 68%,
+      rgba(10, 32, 14, 0) 90%
+    );
+  }
+
+  #saleCarousel .saleText {
+    width: 100%;
+    max-width: 62%;
+    padding: 18px 14px 30px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #saleCarousel .saleText small {
+    background: rgba(245, 197, 66, 0.2);
+    border: 1px solid rgba(245, 197, 66, 0.65);
+    color: #f7d36b;
+    font-size: 9.5px;
+  }
+
+  #saleCarousel .saleText h2 {
+    color: #ffffff;
+    font-size: 21px;
+    margin: 8px 0 4px;
+  }
+
+  #saleCarousel .saleText p {
+    color: #e4eadf;
+    font-size: 12px;
+  }
+
+  #saleCarousel .salePrice strong {
+    color: #f7d36b;
+    font-size: 20px;
+  }
+
+  #saleCarousel .salePrice del {
+    color: #cbd5c5;
+    font-size: 12px;
+  }
+
+  #saleCarousel .shopBtn {
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+
+  #saleCarousel .saleArrow {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    font-size: 13px;
+  }
+
+  #saleCarousel .carousel-control-prev.saleArrow {
+    left: auto;
+    right: calc(52% - 38px); /* Photo ke left edge ke andar */
+  }
+
+  #saleCarousel .carousel-control-next.saleArrow {
+    right: 8px;
+  }
 }

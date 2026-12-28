@@ -119,38 +119,85 @@
         </div>
     </nav>
 
-    <div id="saleBanner">
-        <div id="saleText">
-            <small>BEST SALE</small>
+    <div id="saleCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+  <!-- Dots Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#saleCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#saleCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#saleCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
 
-            <h2>Sunshine Bouquet</h2>
-
-            <p>
-                Bring home sunshine and happiness <br/>
-                with our best selling bouquet.
-            </p>
-
-            <div id="salePrice">
-                <strong>₹899</strong>
-                <del>₹1,299</del>
-                <span>30% OFF</span>
-            </div>
-
-            <button id="shopBtn">
-                 Shop Now
-                <i class="fa-solid fa-arrow-right"></i>
-            </button>
+  <!-- Slides -->
+  <div class="carousel-inner">
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <div class="saleSlide">
+        <div class="saleText">
+          <small>BEST SALE</small>
+          <h2>Sunshine Bouquet</h2>
+          <p>Bring home sunshine and happiness with our best selling bouquet.</p>
+          <div class="salePrice">
+            <strong>₹899</strong>
+            <del>₹1,299</del>
+            <span>30% OFF</span>
+          </div>
+          <button class="shopBtn">Shop Now <i class="fa-solid fa-arrow-right"></i></button>
         </div>
-
-        <div id="saleImg">
-            <img src="../product-section/product-img/sale_banner.jpg" alt="Sunflower Bouquet"/>
+        <div class="saleImg">
+          <img src="product-img/sale_banner.jpg" alt="Sunshine Bouquet">
         </div>
-    
-
-        <button class="nextBtn">
-            <i class="fa-solid fa-angle-right"></i>
-        </button>
+      </div>
     </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <div class="saleSlide">
+        <div class="saleText">
+          <small>NEW ARRIVAL</small>
+          <h2>Golden Sunflower Pack</h2>
+          <p>Fresh handpicked golden blooms crafted to brighten every corner.</p>
+          <div class="salePrice">
+            <strong>₹699</strong>
+            <del>₹999</del>
+            <span>30% OFF</span>
+          </div>
+          <button class="shopBtn">Shop Now <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="saleImg">
+          <img src="product-img/sunflower_bouguet.jpg" alt="Golden Sunflower Bouquet">
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <div class="saleSlide">
+        <div class="saleText">
+          <small>COMBO OFFER</small>
+          <h2>Flower & Cake Combo</h2>
+          <p>Celebrate birthdays & special moments with flowers and sweet treats.</p>
+          <div class="salePrice">
+            <strong>₹1,199</strong>
+            <del>₹1,699</del>
+            <span>29% OFF</span>
+          </div>
+          <button class="shopBtn">Shop Now <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="saleImg">
+          <img src="product-img/flower_cake.jpg" alt="Flower & Cake Combo">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prev / Next Buttons -->
+  <button class="carousel-control-prev saleArrow" type="button" data-bs-target="#saleCarousel" data-bs-slide="prev" aria-label="Previous">
+    <i class="fa-solid fa-angle-left"></i>
+  </button>
+  <button class="carousel-control-next saleArrow" type="button" data-bs-target="#saleCarousel" data-bs-slide="next" aria-label="Next">
+    <i class="fa-solid fa-angle-right"></i>
+  </button>
+</div>
         
 
     <div id="productHead">
