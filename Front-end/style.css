@@ -697,6 +697,18 @@ body {
   font-size: 16.5px;
   color: #3f3c35;
   text-align: left;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.flowerRow.expanded .flowerText p {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
 }
 
 .flowerImg {
@@ -1722,7 +1734,26 @@ body {
       rgba(10, 28, 15, 0.68) 100%
     );
     pointer-events: none;
+    transition: background 0.35s ease;
   }
+
+  .flowerRow.expanded::before {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 22, 12, 0.65) 0%,
+    rgba(8, 22, 12, 0.85) 45%,
+    rgba(8, 22, 12, 0.96) 100%
+  );
+}
+
+.flowerRow.expanded .flowerText p {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  max-height: 220px;
+  overflow-y: auto;
+}
 
   .flowerText {
     position: absolute;

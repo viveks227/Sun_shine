@@ -82,3 +82,29 @@ document.addEventListener("click", function (event) {
         });
     }
 });
+
+// Gallery section card preview functinality
+
+document.addEventListener("click", function (event) {
+    var clickedCard = event.target.closest(".flowerRow");
+
+    document.querySelectorAll(".flowerRow.expanded").forEach(function (openCard) {
+        if (openCard !== clickedCard) {
+            openCard.classList.remove("expanded");
+            var openBtn = openCard.querySelector(".flowerText button");
+            if (openBtn) {
+                openBtn.textContent = "Learn More →";
+            }
+        }
+    });
+
+    if (!clickedCard) {
+        return;
+    }
+
+    var btn = clickedCard.querySelector(".flowerText button");
+    clickedCard.classList.toggle("expanded");
+    if (btn) {
+        btn.textContent = clickedCard.classList.contains("expanded") ? "Show Less ↑" : "Learn More →";
+    }
+});
