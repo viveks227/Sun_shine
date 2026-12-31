@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login & Registration</title>
+    <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="login.css">
-    <script src="login.js"></script>
+    <script src="login.js" defer></script>
     <link rel="icon" type="image/x-icon" href="../image/sun_shineLogo.png">
 </head>
 <body>
@@ -38,7 +39,7 @@
                 </tr>
                 <tr>
                     <td colspan="2" id="forget">
-                        <a href="#" onclick="showForget()">Forget Password?</a>
+                        <a href="#" data-show-form="forget">Forget Password?</a>
                     </td>
                 </tr>
                 <tr>
@@ -62,7 +63,7 @@
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <p>Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+                        <p>Don't have an account? <a href="#" data-show-form="register">Register here</a></p>
                     </td>
                 </tr>
             </table>
@@ -103,7 +104,7 @@
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+                        <p>Already have an account? <a href="#" data-show-form="login">Login</a></p>
                     </td>
                 </tr>
             </table>
@@ -140,7 +141,7 @@
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <p>Return to <a href="#" onclick="showLogin()">Login</a></p>
+                        <p>Return to <a href="#" data-show-form="login">Login</a></p>
                     </td>
                 </tr>
             </table>
