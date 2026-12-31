@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /login/
 # Sitemap location
-Sitemap: https://viveks227.github.io/Sun_shine/sitemap.xml
+Sitemap: https://sunshine-smoky.vercel.app/sitemap.xml

@@ -4,7 +4,7 @@
 
 **Sun_Shine** is a sunflower-inspired static website built around the idea of the **Sunflower Theory** — the belief that every person is like a sunflower, meant to face the light, stand tall, grow, and spread positivity.
 
-🌐 **Live Site:** [https://viveks227.github.io/Sun_shine/](https://viveks227.github.io/Sun_shine/)
+🌐 **Live Site:** [https://sunshine-smoky.vercel.app/](https://sunshine-smoky.vercel.app/)
 
 ---
 
