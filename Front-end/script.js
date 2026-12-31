@@ -23,6 +23,12 @@ function validateContact(event) {
         mail.focus();
         return false;
     }
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(mail.value.trim())) {
+        alert("Please enter a valid email address");
+        mail.focus();
+        return false;
+    }
     if (subject.value.trim() === "") {
         alert("Please enter subject");
         subject.focus();
@@ -44,9 +50,26 @@ function validateNewsletter() {
         email.focus();
         return;
     }
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value.trim())) {
+        alert("Please enter a valid email address");
+        email.focus();
+        return;
+    }
     alert("Subscribed successfully!");
     email.value = "";
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    var contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+        contactForm.addEventListener("submit", validateContact);
+    }
+    var newsletterBtn = document.getElementById("newsletterBtn");
+    if (newsletterBtn) {
+        newsletterBtn.addEventListener("click", validateNewsletter);
+    }
+});
 
 document.addEventListener("click", function (event) {
     var btn = event.target.closest(".productBottom button");
